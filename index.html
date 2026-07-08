@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Madam ji Invitation</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #6a82fb);
+      background-size: 200% 200%;
+      animation: bgMove 15s ease infinite;
+      color: #fff;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      padding: 28px 30px 24px;
+      width: 420px;
+      max-width: 90%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.5), transparent);
+      opacity: 0.5;
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .card::before {
+      width: 180px;
+      height: 180px;
+      top: -60px;
+      left: -50px;
+    }
+
+    .card::after {
+      width: 160px;
+      height: 160px;
+      bottom: -50px;
+      right: -40px;
+    }
+
+    h1, h2 {
+      margin: 0 0 10px;
+      letter-spacing: 0.5px;
+    }
+
+    p {
+      margin: 6px 0 18px;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .step-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.7);
+      background: transparent;
+      transition: 0.3s;
+    }
+
+    .step-dot.active {
+      background: #fff;
+      transform: scale(1.3);
+    }
+
+    .emoji {
+      font-size: 28px;
+      margin-bottom: 8px;
+      animation: floatEmoji 3s ease-in-out infinite;
+    }
+
+    @keyframes floatEmoji {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .subtitle {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .btn-row {
+      margin-top: 16px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.2s;
+      font-weight: 600;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #00c9ff, #92fe9d);
+      color: #012030;
+      box-shadow: 0 4px 12px rgba(0, 201, 255, 0.6);
+    }
+
+    #yesBtn:hover {
+      transform: translateY(-1px) scale(1.05);
+      box-shadow: 0 6px 16px rgba(0, 201, 255, 0.8);
+    }
+
+    #noBtn {
+      background: linear-gradient(135deg, #ff6b6b, #ffb88c);
+      color: #2b0b0b;
+      position: absolute;
+      box-shadow: 0 4px 12px rgba(255, 107, 107, 0.7);
+    }
+
+    #noBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #dateStep {
+      display: none;
+      margin-top: 10px;
+    }
+
+    input[type="date"] {
+      padding: 8px 12px;
+      font-size: 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.7);
+      outline: none;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      margin-top: 6px;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      cursor: pointer;
+    }
+
+    input[type="date"]:focus {
+      border-color: #00c9ff;
+      box-shadow: 0 0 0 2px rgba(0, 201, 255, 0.5);
+    }
+
+    #submitBtn {
+      margin-top: 12px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.7);
+    }
+
+    #submitBtn:hover {
+      transform: translateY(-1px) scale(1.05);
+    }
+
+    #result {
+      margin-top: 12px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .tiny-note {
+      margin-top: 8px;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="step-indicator">
+      <div class="step-dot active" id="dot1"></div>
+      <div class="step-dot" id="dot2"></div>
+      <div class="step-dot" id="dot3"></div>
+      <div class="step-dot" id="dot4"></div>
+      <div class="step-dot" id="dot5"></div>
+      <div class="step-dot" id="dot6"></div>
+      <div class="step-dot" id="dot7"></div>
+      <div class="step-dot" id="dot8"></div>
+    </div>
+
+    <div class="emoji" id="emoji">🎬</div>
+    <h1 id="title">Madam ji, movie chalein?</h1>
+    <p class="subtitle" id="subtitle">
+      Madam ji, agar thoda sa time de do, main aapke liye ek chhota sa perfect plan ready kar doon? 💖
+    </p>
+    <p id="text">Sabse pehle sawaal: aaj full cute mood mein ho na? 😊</p>
+
+    <div class="btn-row" id="choiceRow">
+      <button id="yesBtn">Haan, Madam ji Yes</button>
+      <button id="noBtn">Nahi, Madam ji No</button>
+    </div>
+
+    <div id="dateStep">
+      <h2>Yay, Madam ji! 💕</h2>
+      <p>Ab batao Madam ji, kis date ko hum movie date pe chal rahe hain? 💌</p>
+      <input id="movieDate" type="date">
+      <br>
+      <button id="submitBtn">Madam ji, Confirm</button>
+      <div id="result"></div>
+      <div class="tiny-note">
+        Madam ji, iss din aapki smile ki full responsibility meri. 😄
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const choiceRow = document.getElementById('choiceRow');
+    const dateStep = document.getElementById('dateStep');
+    const movieDate = document.getElementById('movieDate');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultDiv = document.getElementById('result');
+    const title = document.getElementById('title');
+    const text = document.getElementById('text');
+    const emoji = document.getElementById('emoji');
+    const subtitle = document.getElementById('subtitle');
+
+    const dots = [
+      document.getElementById('dot1'),
+      document.getElementById('dot2'),
+      document.getElementById('dot3'),
+      document.getElementById('dot4'),
+      document.getElementById('dot5'),
+      document.getElementById('dot6'),
+      document.getElementById('dot7'),
+      document.getElementById('dot8')
+    ];
+
+    // Madam ji ke liye lovely steps
+    const steps = [
+      {
+        title: "Madam ji, movie chalein?",
+        text: "Sabse pehle sawaal: aaj full cute mood mein ho na? 😊",
+        emoji: "🎬",
+        subtitle: "Madam ji, agar thoda sa time de do, main aapke liye ek chhota sa perfect plan ready kar doon? 💖"
+      },
+      {
+        title: "Madam ji, ek baat puchun?",
+        text: "Sach sach batana, mere saath time spend karna pasand hai na? 😉",
+        emoji: "😊",
+        subtitle: "Aapka har 'haan' mere liye bonus happiness hai, Madam ji. ✨"
+      },
+      {
+        title: "Madam ji, pakka na?",
+        text: "Phir to hum ek special movie‑day banayenge! ✨",
+        emoji: "💫",
+        subtitle: "Us din sirf Madam ji ke favourite scenes, favourite snacks, favourite vibes. 😍"
+      },
+      {
+        title: "Bas ek chhota sa promise…",
+        text: "Madam ji, promise karo ki smile kam nahi hone dogi. 💌",
+        emoji: "💌",
+        subtitle: "Main full try karunga ki aaj ka din aapka best ho. 🎁"
+      },
+      {
+        title: "Madam ji ke liye popcorn ready!",
+        text: "Butter wala, cheese wala… jo aap bolo. 🍿",
+        emoji: "🍿",
+        subtitle: "Madam ji bolegi ‘ye wala’, toh wahi popcorn laaya jayega. Rule hai. 😜"
+      },
+      {
+        title: "Seat bhi Madam ji ke hisaab se!",
+        text: "Front row, middle, ya last – decision aapka. 🎟️",
+        emoji: "🎟️",
+        subtitle: "Madam ji jahan comfortable ho, wahi hamari seat hogi. Simple. 😇"
+      },
+      {
+        title: "Selfie to banti hai, Madam ji!",
+        text: "Movie se pehle ek special selfie, sirf hum dono ki. 🤳",
+        emoji: "🤳",
+        subtitle: "Agar Madam ji bolegi toh hi post karenge, warna sirf personal memory. 💖"
+      },
+      {
+        title: "Ab final sawaal, Madam ji…",
+        text: "Madam ji, mere saath movie date pe chalogi na? ❤️",
+        emoji: "❤️",
+        subtitle: "Agar yahan ‘Yes’ aa gaya, toh aaj se Madam ji officially meri favourite movie‑partner. 💕"
+      }
+    ];
+
+    let currentStep = 0;
+
+    // Madam ji ‘No’ na bol sake – No button bhagta rahe :)
+    function moveNoButton() {
+      const maxX = choiceRow.clientWidth - noBtn.clientWidth;
+      const maxY = choiceRow.clientHeight - noBtn.clientHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+
+    // Step change
+    function goToNextStep() {
+      currentStep++;
+
+      if (currentStep < steps.length) {
+        const s = steps[currentStep];
+        title.textContent = s.title;
+        text.textContent = s.text;
+        emoji.textContent = s.emoji;
+        subtitle.textContent = s.subtitle;
+
+        dots.forEach((d, index) => {
+          d.classList.toggle('active', index === currentStep);
+        });
+      } else {
+        // Last ke baad date step
+        choiceRow.style.display = 'none';
+        dateStep.style.display = 'block';
+
+        dots.forEach((d, index) => {
+          d.classList.toggle('active', index === dots.length - 1);
+        });
+      }
+    }
+
+    // Madam ji ke Yes par next step / date step
+    yesBtn.addEventListener('click', () => {
+      goToNextStep();
+    });
+
+    // Date submit logic
+    submitBtn.addEventListener('click', () => {
+      const selected = movieDate.value;
+      if (!selected) {
+        resultDiv.textContent = "Madam ji, pehle koi date select to kar do na. 😊";
+      } else {
+        resultDiv.textContent =
+          "Madam ji, done! Hum " + selected + " ko movie date pe jaa rahe hain. 😄";
+      }
+    });
+
+    // Default date: aaj ki
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    movieDate.value = yyyy + '-' + mm + '-' + dd;
+  </script>
+</body>
+</html>
